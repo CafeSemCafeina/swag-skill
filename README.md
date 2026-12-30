@@ -2,6 +2,10 @@
 
 *[Leia em português](README.pt-BR.md)*
 
+You always wanted to be one of those stylish, pretty people on Pinterest. You even have the board, full of weird subculture refs you saved at 3 a.m. and never used.
+
+The style and the taste were already yours. **Now Claude does the boring part.**
+
 Your camera roll is a mess. Good. This is a Claude skill that turns it into edits and collages **with you**: your photos, videos, screenshots and memes, in 32 internet-subculture styles.
 
 | ![A guy stepping out of a trail of old computer windows, titled LOG OFF?](docs/log-off.jpg) | ![Four photos with the face always hidden, titled #FACEREVEAL](docs/facereveal.jpg) | ![A tattooed hand reaching for the camera among ink crosses, red sigils and a spider](docs/mimi-numinum.jpg) |

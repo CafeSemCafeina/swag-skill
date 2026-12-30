@@ -2,6 +2,10 @@
 
 *[Read in English](README.md)*
 
+Você sempre quis ser uma daquelas pessoas estilosas e bonitas do Pinterest. Tem até a pasta com todas aquelas refs de subcultura estranha que você salvou às 3 da manhã e nunca usou.
+
+O estilo e o gosto você já tem. **Agora o Claude resolve a parte chata.**
+
 Sabe aquelas 4 mil fotos paradas no seu celular? Dá pra fazer umas coisas bem legais com elas.
 
 Essa é uma skill pro Claude que monta edits e colagens **junto com você**, usando as suas fotos, vídeos, prints e memes. São 32 estilos tirados das subculturas da internet, de webcore a cybersigilism.
