@@ -47,7 +47,7 @@ def pack(out,public=False):
             ds[:]=[d for d in ds if d not in('__pycache__','.git')]
             for f in fs:
                 p=os.path.join(r,f);rel=os.path.relpath(p,ROOT)
-                if rel.split(os.sep)[0]=='me' or f.endswith(('.skill','.zip')) or os.path.abspath(p)==os.path.abspath(out) or rel.split(os.sep)[0] in('README.md','README.pt-BR.md','examples','docs','.gitignore','.github') or (not public and rel=='LICENSE'):continue
+                if rel.split(os.sep)[0]=='me' or f.endswith(('.skill','.zip')) or os.path.abspath(p)==os.path.abspath(out) or rel.split(os.sep)[0] in('README.md','README.pt-BR.md','CONTRIBUTING.md','CONTRIBUTING.pt-BR.md','examples','docs','.gitignore','.github') or (not public and rel=='LICENSE'):continue
                 z.write(p,f'{base}/{rel}');n+=1
         if public:
             z.writestr(f'{base}/me/profile.md',open(os.path.join(ROOT,'assets','profile-template.md'),encoding='utf-8').read());z.writestr(f'{base}/me/stash/README.md',README);z.writestr(f'{base}/me/ornaments/README.md','White-on-black PNGs. The file name becomes ornament("name").\n');n+=3

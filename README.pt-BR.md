@@ -98,6 +98,10 @@ Com o seu ok, as suas melhores fotos e o que você gosta ou odeia vão para `me/
 | `references/` | estilos, receitas em código, fontes, como fotografar melhor |
 | `me/` | sua. Aqui está vazia |
 
+## Contribuir
+
+A contribuição mais útil é gosto, e não precisa de código: conte [o que saiu errado](../../issues/new?template=not-it.yml) ou [qual estilo falta](../../issues/new?template=style.yml). Detalhes no [CONTRIBUTING.pt-BR.md](CONTRIBUTING.pt-BR.md).
+
 ## Licenças
 
 Código e textos: [MIT](LICENSE). Fontes: cada uma mantém a própria licença livre, em [`assets/fonts/LICENSES.txt`](assets/fonts/LICENSES.txt). O modelo de recorte é baixado do projeto [rembg](https://github.com/danielgatis/rembg).

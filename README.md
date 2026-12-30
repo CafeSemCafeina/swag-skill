@@ -96,6 +96,10 @@ With your OK, your best photos and what you like or hate go into `me/`, and the 
 | `references/` | styles, code recipes, sources, how to shoot better |
 | `me/` | yours. Empty here |
 
+## Contributing
+
+The most useful contribution is taste, and it needs no code: tell us [what came out wrong](../../issues/new?template=not-it.yml), or [which style is missing](../../issues/new?template=style.yml). Details in [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Licenses
 
 Code and text: [MIT](LICENSE). Fonts: each keeps its own free license, in [`assets/fonts/LICENSES.txt`](assets/fonts/LICENSES.txt). The cutout model is downloaded from the [rembg](https://github.com/danielgatis/rembg) project.

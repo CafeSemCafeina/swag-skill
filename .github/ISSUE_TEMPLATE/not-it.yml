@@ -1,0 +1,29 @@
+name: "That's not it / Não é isso"
+description: A style came out wrong and you know why. / Um estilo saiu errado e você sabe por quê.
+title: "[not it] "
+labels: ["taste"]
+body:
+  - type: input
+    id: style
+    attributes:
+      label: Which style? / Qual estilo?
+      placeholder: McBling
+    validations:
+      required: true
+  - type: textarea
+    id: tell
+    attributes:
+      label: What gives it away? / O que entrega?
+      description: One specific thing is enough. / Uma coisa específica já basta.
+      placeholder: "The rhinestones are too even. Real ones were glued by hand and always missing a few."
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: What would the scene do instead? / O que a cena faria no lugar?
+  - type: textarea
+    id: see
+    attributes:
+      label: Image or links / Imagem ou links
+      description: Only your own photos, or people who agreed. Link to other people's work instead of uploading it. / Só fotos suas ou de quem topou. Trabalho dos outros vai por link, sem subir o arquivo.

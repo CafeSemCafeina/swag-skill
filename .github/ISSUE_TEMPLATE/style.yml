@@ -1,0 +1,34 @@
+name: "Missing style / Estilo que falta"
+description: Suggest a style, no code needed. / Sugira um estilo, sem precisar programar.
+title: "[style] "
+labels: ["style"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: What is it called? / Como se chama?
+      description: And what do outsiders wrongly call it? / E como quem é de fora chama errado?
+      placeholder: weirdcore (people confuse it with dreamcore)
+    validations:
+      required: true
+  - type: textarea
+    id: repeats
+    attributes:
+      label: 5 things that always repeat / 5 coisas que sempre se repetem
+      description: Color, texture, type, objects, how the photo is treated. / Cor, textura, letra, objetos, tratamento da foto.
+    validations:
+      required: true
+  - type: textarea
+    id: kills
+    attributes:
+      label: The mistake that kills it / O erro que mata o estilo
+  - type: textarea
+    id: bring
+    attributes:
+      label: What should the person bring? / O que a pessoa precisa trazer?
+      placeholder: "A photo of an empty place, a sentence that sounds like a dream."
+  - type: textarea
+    id: links
+    attributes:
+      label: Links to look at / Links para olhar
+      description: Links, not uploads of other people's work. / Links, sem subir trabalho dos outros.
