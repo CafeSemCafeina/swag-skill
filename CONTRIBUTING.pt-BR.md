@@ -1,38 +1,38 @@
-# Como contribuir
+# Quer ajudar?
 
 *[Read in English](CONTRIBUTING.md)*
 
-Esta skill é tão boa quanto o gosto que tem dentro dela, e o gosto de uma pessoa só é pequeno. Se você viveu um canto da internet, sabe coisas sobre ele que nenhuma busca conta. Essa é a contribuição que mais importa aqui, e **não precisa programar**.
+Essa skill só é boa se o gosto que tem dentro dela for bom, e sozinho eu não dou conta. Se você viveu alguma dessas cenas, você sabe coisa que não aparece em busca nenhuma. É isso que eu mais quero aqui, e **não precisa saber programar**.
 
-Português ou inglês, tanto faz.
+Pode escrever em português ou em inglês.
 
 ## Sem código
 
-**"Não é isso."** Você pediu um estilo e saiu errado. [Abra uma issue](../../issues/new?template=not-it.yml) dizendo o que entregou: "ninguém da cena usava essa fonte", "limpo demais", "isso é McBling, não Y2K". Uma frase específica vale mais que um parágrafo.
+**"Não é isso."** Pediu um estilo e saiu estranho? [Conta pra gente](../../issues/new?template=not-it.yml) o que entregou. Tipo "ninguém usava essa fonte", "tá limpo demais", "isso aí é McBling, não Y2K". Uma frase certeira já ajuda muito.
 
-**Um estilo que falta.** [Sugira](../../issues/new?template=style.yml). Weirdcore, goblincore, angelcore, solarpunk, dark academia e analog horror ainda estão em aberto. O que o seu grupo inventou semana passada também. O que ajuda:
+**Faltou um estilo.** [Manda aqui](../../issues/new?template=style.yml). Ainda não tem weirdcore, goblincore, angelcore, solarpunk, dark academia nem analog horror. E se o seu grupo inventou um semana passada, melhor ainda. Ajuda bastante se você contar:
 
-- como se chama, e como quem é de fora chama errado
-- 5 coisas que sempre se repetem: cor, textura, letra, objetos, tratamento da foto
-- o erro que mata o estilo
-- o que pedir para a pessoa trazer
-- links para olhar
+- como chama, e com o que o pessoal de fora confunde
+- 5 coisas que sempre aparecem (cor, textura, fonte, objeto, jeito de tratar a foto)
+- o erro que estraga tudo
+- o que a pessoa precisa trazer
+- uns links pra ver
 
-**Um exemplo de verdade.** Fez algo bom com ela? Poste a peça numa issue e conte o que pediu e o que precisou corrigir. O que precisou corrigir é a parte interessante.
+**Mostra o que você fez.** Saiu uma peça boa? Posta numa issue e conta o que você pediu e o que teve que consertar. O conserto é a parte que mais ensina.
 
 ## Com código
 
-### Um estilo novo
+### Estilo novo
 
-1. `references/styles.md`: uma linha em "Find it by name" e outra na tabela "what to ask for". A última coluna tem que ser concreta: é ela que faz o estilo funcionar.
-2. Uma receita em um dos arquivos `references/recipes-*.md`, curta, com as mesmas constantes de foto das outras (`SELFIE`, `HAND`, `PET`...). Tem que rodar sozinha.
-3. O nome do estilo no `README.md`, no `README.pt-BR.md` e na descrição do `SKILL.md`, se for algo que as pessoas pediriam pelo nome. Atualize a contagem.
+1. No `references/styles.md`, põe uma linha na tabela "Find it by name" e outra na "what to ask for". Capricha na última coluna, porque é ela que explica o que faz o estilo funcionar.
+2. Escreve a receita em um dos `references/recipes-*.md`. Curta, usando os mesmos nomes de foto das outras (`SELFIE`, `HAND`, `PET`...) e rodando sozinha.
+3. Atualiza o nome e a contagem de estilos no `README.md`, no `README.pt-BR.md` e, se for um nome que o pessoal pediria, na descrição do `SKILL.md`.
 
-A skill é escrita em inglês por dentro, porque funciona para todo mundo. Se o seu inglês trava, mande em português no PR que a gente traduz.
+Por dentro a skill é toda em inglês. Se isso te trava, manda em português mesmo que a gente traduz no PR.
 
-### Um elemento novo
+### Elemento novo
 
-Uma função em `scripts/swag.py` (ou `scripts/ink.py`, para nanquim) que devolve uma máscara ou um card `(imagem, máscara)`, com uma linha de docstring. Coloque na tabela de funções das receitas e na folha de teste, e olhe a folha:
+É uma função no `scripts/swag.py` (ou no `scripts/ink.py`, se for nanquim) que devolve uma máscara ou um par `(imagem, máscara)`, com uma linha explicando o que faz. Põe ela na tabela de funções das receitas e na folha de teste. Depois roda e olha se ficou bom:
 
 ```bash
 python3 scripts/collage.py --test base.png
@@ -41,27 +41,27 @@ python3 scripts/swag.py --test2 dream.png
 python3 scripts/ink.py ink.png
 ```
 
-### O pull request
+### Na hora do PR
 
-Coloque a imagem resultante na descrição, feita com uma foto sua. Diga em uma linha o que você queria. Os pequenos são revisados mais rápido: um estilo ou um elemento por vez.
+Bota a imagem que saiu na descrição, feita com uma foto sua, e diz em uma linha onde você queria chegar. Manda um estilo ou um elemento por vez, que aí a revisão anda rápido.
 
-## Antes de dar por pronto
+## Antes de mandar
 
-- Ainda se lê no tamanho de um feed no celular?
-- Tem uma ideia, ou cinco brigando?
-- Alguma coisa cobre olho ou boca sem querer?
-- Alguém daquela cena sentiria vergonha alheia?
+- Dá pra entender no tamanho que aparece no feed?
+- Tem uma ideia só, ou tem cinco brigando?
+- Alguma coisa tampou um olho ou uma boca sem querer?
+- Quem é da cena ia achar cringe?
 
-Se não tem certeza da última, diga no PR. Alguém vai saber.
+Ficou na dúvida na última? Fala no PR. Alguém vai saber.
 
-## O que não entra
+## O que não rola
 
-- **Trabalho dos outros.** Referência é linguagem: mande o link, aprenda com ela, nunca decalque, recorte ou copie. Nada de logo, personagem, capa de disco, selo de classificação ou letra de música reais.
-- **Cara dos outros.** Só poste foto sua ou de quem topou. Nada de menores de idade.
-- **Arquivo sem licença clara.** Fonte, textura e gravura precisam de link para uma licença que permita compartilhar.
-- **Retoque de corpo ou rosto**, e nada sexual, de ódio, ou que incentive automutilação ou transtorno alimentar. Algumas dessas cenas têm um lado pesado. A gente fica com o visual, não com isso.
-- **A sua pasta `me/`.** O git ignora. Não force.
+- **Copiar o trabalho dos outros.** Referência é pra aprender com ela. Manda o link, mas não decalca, não recorta e não copia. Também não entra logo, personagem, capa de disco, selo de classificação nem letra de música que já existe.
+- **Usar a cara dos outros.** Só foto sua ou de quem deixou. De menor de idade, nunca.
+- **Arquivo sem licença.** Fonte, textura e gravura só entram com o link da licença que deixa compartilhar.
+- **Mexer em rosto ou corpo.** Nada disso, e nada sexual, de ódio ou que incentive automutilação ou transtorno alimentar. Algumas dessas cenas têm um lado bem pesado. A gente pega o visual e deixa isso pra lá.
+- **Mandar a sua pasta `me/`.** O git já ignora, então não força.
 
 ## Licença
 
-Código e texto que você mandar entram sob a [licença MIT](LICENSE) do projeto. Peças e fotos que você postar continuam suas, e só entram no repositório se você disser que sim.
+O código e o texto que você mandar entram na [licença MIT](LICENSE) do projeto. As suas peças e fotos continuam suas, e só entram no repositório se você deixar.
