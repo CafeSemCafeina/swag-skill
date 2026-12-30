@@ -1,0 +1,8 @@
+me/*
+!me/stash/
+!me/ornaments/
+me/stash/*
+me/ornaments/*
+!me/**/README.md
+__pycache__/
+*.skill
