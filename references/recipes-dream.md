@@ -1,4 +1,4 @@
-# Recipes 22 to 31
+# Recipes 22 to 32
 
 Same setup and import as `recipes-swag.md` (`from swag import *`), same photo constants: `SELFIE`, `BODY`, `HAND`, `PET`, `OBJECT`, `GROUND`. Crop boxes are starting points: look at each photo and set them.
 
@@ -114,3 +114,18 @@ p.layer('E4','Sparkle','#ffffff',1130,1230,sparkle(54,.07),glow=1.,glow_color='#
 p.text('T1','soft, with thorns',0,96,'gothic',150,L,align='center',width=1440,options=[('handle with thorns','metal',104),('do not water me','typewriter',78)])
 p.ask('P1','Song screenshot','what is playing in this scene'); p.ask('P2','Manga or anime frame','one you already saved'); p.export('thorns')
 ```
+
+## 32. Ink relic
+Needs `scripts/ink.py`. Everything is a drawing with a transparent cover, so lines hide what is behind them like real ink. `MINE` is the person's own linework: `trace()` of a tattoo or drawing.
+
+`cutout()` often keeps only the arm when the hand is close to the lens: check with `zoom()` and bring the rest of the body back with `fix_mask(m,add=[...])` before composing.
+```python
+from ink import *; from board import Piece
+MINE=ornament('flower')
+p=Piece('Ink relic',1440,1800,'#e9e6de'); g=Page(p,'#e9e6de'); g.paper(); g.draw('E2','Red sigil',wings(720,800),ink='#d5121f',origin='code, mirrored')
+g.letters('E3','Old letter',[(-60,1190,32,8),(1090,1440,30,9),(1090,250,30,7),(330,1330,28,11)]); g.draw('E4','Filigree cross',rood(720,1390)); g.draw('E5','Corner jewels',jewels()); g.draw('E6','Vines',Pen(71).vine([(30,640),(70,760),(34,900),(84,1040),(40,1180)],70).vine([(1412,560),(1370,430),(1405,300)],60).art())
+z=(blur(resize(MINE,640,640*MINE.shape[0]/MINE.shape[1]),1.5)>.4).astype('f4'); g.draw('E7','Your linework',z,820,260,origin='traced from your tattoo or drawing')
+x=load(HAND); m=cutout(x); h=int(1236*x.shape[0]/x.shape[1]); s=silver(x); p.photo('F1','Hand to the camera','silver, tattoo and outfit in sight',s,x); p.layer('F1','Hand to the camera',resize(s,1236,h),100,1800-h,resize(m,1236,h),kind='photo')
+g.draw('E8','Thorn word',spikes('mimi numinum',720,1716)); p.lettering('T1','mimi numinum','gothic',120,options=[('nox perpetua','gothic',120)]); p.ask('P1','A real handwritten page','no names on it; becomes the letter in the background'); p.export('relic')
+```
+**Variations:** `Page(p,'#000000')` turns the ink white by itself. `etch(mask)` makes a solid shape look engraved. `engrave(photo,mask)` turns a photo into engraved lines, for light ink on dark paper. `rood` moves with `cx,cy` and `top,bottom,arm`. For new ornaments use `Pen`: `line`, `shape`, `dots`, `scroll`, `gem`, `vine`; `art(mirror=True)` mirrors one side.

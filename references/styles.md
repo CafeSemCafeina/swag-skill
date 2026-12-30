@@ -37,6 +37,7 @@ Visual languages, not templates to copy. Two can be mixed, with one clearly in c
 | Swag | 26 McBling | McBling, 2000s glam, rhinestones |
 | Swag | 30 Acid graphics | acid graphics, liquid metal, rave flyer |
 | Edit | 31 Thorn garden | naturecore plus digital goth, soft metal |
+| Swag | 32 Ink relic | cybersigilism, gothic tattoo flash, band-shirt lettering |
 
 Not covered yet: weirdcore, goblincore, angelcore, solarpunk, dark academia, analog horror. If someone asks for one, say so and build it from the closest style and their reference.
 
@@ -118,7 +119,7 @@ Not covered yet: weirdcore, goblincore, angelcore, solarpunk, dark academia, ana
 | 20. CRT wall | poster, unsettling | eyes, details | eyes of people and pets, one object | nine screens with nine treatments, serious typography |
 | 21. Buffering eyes | dreamy, tired | sharp eyes | eye close-up, a fake song title | lilac glow, soft skin of the interface, repeated question |
 
-## Styles 22 to 31: what to ask for
+## Styles 22 to 32: what to ask for
 
 | Style | Mood | Best with | Ask for | What makes it work |
 |---|---|---|---|---|
@@ -132,5 +133,8 @@ Not covered yet: weirdcore, goblincore, angelcore, solarpunk, dark academia, ana
 | 29. Breakcore | overload | strong stare, eyes | eye close-up, hand, pet | black, white, red and cyan; torn background, readable face |
 | 30. Acid graphics | toxic, sleepless | high-contrast portrait | one long word | one acid color on black, liquid metal, melting type |
 | 31. Thorn garden | tender, heavy | side light, black clothes or metal tee | tattoo or drawing to trace, garden, pet, flower | heavy linework against something soft; dark green, one warm flower, almost no text |
+| 32. Ink relic | solemn, thorny | hand to the camera, tattoo and outfit in the same frame | tattoo or drawing to trace, a handwritten page | one silver photo among fine ink drawings; writing is texture nobody can read; red only as a contour |
 
-Common mistakes in styles 8 to 31: covering a face with text by accident, using every element of the kit at once, and mixing two color schemes in the same piece.
+In style 32, a big readable title kills it: keep the words tiny, broken or thorny, in Latin or in no language at all.
+
+Common mistakes in styles 8 to 32: covering a face with text by accident, using every element of the kit at once, and mixing two color schemes in the same piece.

@@ -1,6 +1,6 @@
 # Recipes 1 to 7
 
-Styles 8 to 21 are in `recipes-swag.md`, 22 to 30 in `recipes-dream.md`.
+Styles 8 to 21 are in `recipes-swag.md`, 22 to 32 in `recipes-dream.md`.
 
 ## Setup
 

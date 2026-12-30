@@ -24,13 +24,15 @@ p.layer('E1','Spider','#eef4ea',x,y,mask,glow=.5,origin='traced from your tattoo
 p.layer('E2','Smiley',smiley(200),x,y,origin='code')             # cards (image, mask) go straight in
 p.layer('E9','Grain',image,0,0,mask,op=.5,lock=True,origin='code, locked on top')
 p.text('T1','soft, with thorns',0,96,'gothic',150,align='center',width=1440,options=[('handle with thorns','metal',104)])
+p.text('T2','#LOUD',0,700,'condensed',300,align='center',width=1440,extrude=('#d3122e',14))  # hard 3D letters, still editable
+p.lettering('T3','mimi numinum','gothic',120,options=[('nox perpetua','gothic',120)])            # words drawn as an element: only listed in Texts
 p.ask('P1','Song screenshot','the song this scene is playing; becomes a small card')
 p.export('work')        # work/assets, work/flat.png, work/piece.json
 ```
 
 Layers go back to front. `x,y` is the top left corner before rotation. Shadow and glow are baked into the layer; angle is not, so it can still be turned. Bake effects that depend on what is behind (split, scanlines) into the background, or leave them for the flat PNG.
 
-**Any style can be a Piece:** in the recipes, each `t.put(im,x,y,m,...)` becomes `p.layer(code,title,im,x,y,m,...)` and each `t.write` becomes `p.text`. Letters that were deformed (smear, melt, wavy) go in as an element, with the plain words listed in Texts.
+**Any style can be a Piece:** in the recipes, each `t.put(im,x,y,m,...)` becomes `p.layer(code,title,im,x,y,m,...)` and each `t.write` becomes `p.text`. Letters that were deformed (smear, melt, wavy) go in as an element, and `p.lettering` lists the plain words in Texts, with other lines to choose from.
 
 ## Deliver
 

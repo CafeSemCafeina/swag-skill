@@ -32,9 +32,12 @@ class Piece:
         if m is None:m=np.ones(im.shape[:2],'f4')
         if not(isinstance(im,np.ndarray) and im.ndim==3):im=np.broadcast_to(color(im),m.shape+(3,)).copy()
         c,a,p=_tile(im,m,shadow,glow,glow_color);s.items.append(dict(t='layer',id=id,title=title,x=float(x-p),y=float(y-p),w=a.shape[1],h=a.shape[0],angle=angle,op=op,origin=origin,kind=kind,lock=lock,c=c,a=a));return s
-    def text(s,id,string,x,y,font='sans',size=60,ink='#ffffff',angle=0,align='left',width=None,glow='',options=()):
-        """Live text, editable on the board. width is needed for center and right. options = [(string,font,size)] shown beside it."""
-        s.items.append(dict(t='text',id=id,s=string,x=x,y=y,font=font,size=size,ink=ink,angle=angle,align=align,width=width,glow=glow));s.options+=[dict(id=f'{id}{"bcdefgh"[i]}',s=o[0],font=o[1],size=o[2],ink=ink) for i,o in enumerate(options)];return s
+    def text(s,id,string,x,y,font='sans',size=60,ink='#ffffff',angle=0,align='left',width=None,glow='',options=(),extrude=None):
+        """Live text, editable on the board. width is needed for center and right. options = [(string,font,size)] shown beside it. extrude = (color, depth) for hard 3D letters."""
+        s.items.append(dict(t='text',id=id,s=string,x=x,y=y,font=font,size=size,ink=ink,angle=angle,align=align,width=width,glow=glow,extrude=extrude));s.options+=[dict(id=f'{id}{"bcdefgh"[i]}',s=o[0],font=o[1],size=o[2],ink=ink) for i,o in enumerate(options)];return s
+    def lettering(s,id,string,font,size,options=()):
+        """Words that were deformed and drawn as an element: list them here so the board still shows what they say, plus other lines to choose from."""
+        s.options+=[dict(id=id+k,s=o[0],font=o[1],size=o[2],ink='#ffffff',on=not k) for k,o in zip(['']+list('bcdefgh'),[(string,font,size),*options])];return s
     def ask(s,id,title,why):
         """Something only the person can bring: a playlist screenshot, a frame they saved, a logo."""
         s.asks.append(dict(id=id,title=title,why=why));return s
@@ -48,7 +51,9 @@ class Piece:
                 x,y=int(round(x)),int(round(y));h,w=a.shape;x0,y0,x1,y1=max(x,0),max(y,0),min(x+w,s.w),min(y+h,s.h)
                 if x1>x0 and y1>y0:o=i['op'];k=a[y0-y:y1-y,x0-x:x1-x,None]*o;d=t.x[y0:y1,x0:x1];d[:]=d*(1-k)+c[y0-y:y1-y,x0-x:x1-x]*o
             else:
-                m=collage.text(i['s'],i['font'],i['size'],align=i['align'],margin=0,leading=1.);X=i['x']+{'left':0,'center':.5,'right':1.}[i['align']]*((i['width'] or 0)-m.shape[1]);F=collage.font(i['font'],i['size']);t.put(i['ink'],X,i['y'],m,angle=i['angle'],glow=.9 if i['glow'] else 0,glow_color=i['glow'] or '#000000')
+                m=collage.text(i['s'],i['font'],i['size'],align=i['align'],margin=0,leading=1.);X=i['x']+{'left':0,'center':.5,'right':1.}[i['align']]*((i['width'] or 0)-m.shape[1]);F=collage.font(i['font'],i['size'])
+                for k in range((i.get('extrude') or (0,0))[1],0,-2):t.put(i['extrude'][0],X+k,i['y']+k,m,angle=i['angle'])
+                t.put(i['ink'],X,i['y'],m,angle=i['angle'],glow=.9 if i['glow'] else 0,glow_color=i['glow'] or '#000000')
         return t.x.clip(0,1)
     def export(s,folder):
         A=os.path.join(folder,'assets');os.makedirs(A,exist_ok=True)
@@ -61,7 +66,7 @@ class Piece:
         for q in s.photos:J['photos'].append(dict(id=q['id'],title=q['title'],note=q['note'],used=q['used'],after=webp(q['id']+'.webp',q['after'],side=1100),before=webp(q['id']+'-before.webp',q['before'],side=1100) if q['before'] is not None else None,ratio=q['after'].shape[1]/q['after'].shape[0]))
         for i in s.items:
             k={a:b for a,b in i.items() if a not in('c','a')}
-            if i['t']=='layer':k['src']=webp(i['id']+'-layer.webp' if i['kind']=='photo' else i['id']+'.webp',i['c'],None if i['a'].min()>.999 else i['a'],light=i['lock'])
+            if i['t']=='layer':g=float((i['c']@np.array([.299,.587,.114],'f4')).sum()/max(float(i['a'].sum()),1e-3));k['dark']=g<.22;k['src']=webp(i['id']+'-layer.webp' if i['kind']=='photo' else i['id']+'.webp',i['c'],None if i['a'].min()>.999 else i['a'],light=i['lock'])
             else:
                 F=collage.font(i['font'],1000);a,d=F.getmetrics();top=min(F.getbbox(l or 'x')[1] for l in i['s'].split('\n')[:1])/1000;k['css_y']=i['y']-i['size']*((1-(a+d)/1000)/2+top)
             J['items'].append(k)
@@ -77,7 +82,7 @@ def _piece(J,u):
         r=f" transform: rotate({-i['angle']}deg);" if i['angle'] else ''
         if i['t']=='layer':o.append(f'<img src="{u(i["src"])}" alt="{E_(i["id"]+" "+i["title"])}"{" data-locked" if i["lock"] else ""} style="position: absolute; left: {i["x"]:.0f}px; top: {i["y"]:.0f}px; width: {i["w"]}px; height: {i["h"]}px; opacity: {i["op"]};{r}{" pointer-events: none;" if i["lock"] else ""}">')
         else:
-            f,w=WEB[i['font']];g=f" text-shadow: 0 0 24px {i['glow']}, 0 0 8px {i['glow']};" if i['glow'] else '';b=f" width: {i['width']}px;" if i['width'] else ''
+            f,w=WEB[i['font']];g=f" text-shadow: 0 0 24px {i['glow']}, 0 0 8px {i['glow']};" if i['glow'] else (' text-shadow: '+', '.join(f"{k}px {k}px 0 {i['extrude'][0]}" for k in range(2,i['extrude'][1]+1,2))+';' if i.get('extrude') else '');b=f" width: {i['width']}px;" if i['width'] else ''
             o.append(f'<div style="position: absolute; left: {i["x"]:.0f}px; top: {i["css_y"]:.0f}px;{b} font-family: \'{f}\'; font-weight: {w}; font-size: {i["size"]}px; line-height: 1; color: {i["ink"]}; text-align: {i["align"]}; white-space: pre-line;{g}{r}">{E_(i["s"])}</div>')
     return f'<div style="position: relative; width: {J["w"]}px; height: {J["h"]}px; background: {J["bg"]}; overflow: hidden">\n'+'\n'.join(o)+'\n</div>'
 BASE='box-sizing: border-box; padding: 72px; background: #101312; color: #f1efe9; font-family: Archivo, sans-serif; font-weight: 500; font-size: 30px; line-height: 1.35; display: flex; flex-direction: column; gap: 48px'
@@ -90,18 +95,18 @@ def sections(J,u):
         im=lambda f,l:f'<img src="{u(f)}" alt="{E_(q["id"]+" "+q["title"]+" "+l)}" style="display: block; width: 100%; height: 460px; object-fit: contain; object-position: left bottom">'
         c.append(f'<div style="display: flex; flex-direction: column; gap: 16px{"; grid-column: span 2" if q["before"] else ""}">'+(f'<div style="{G.format(2).replace("44px","16px")}">{im(q["before"],W["before"])}{im(q["after"],W["after"])}</div>' if q['before'] else im(q['after'],''))+_cap(q['id'],q['title'],(W['before']+' / '+W['after']+': ' if q['before'] else '')+q['note']+(', '+W['now'] if q['used'] else ', '+W['alt']),q['used'])+'</div>')
     S['Photos']=(W['photos'],1440,f'<div style="width: 1440px; {BASE}">\n{_head(W["photos"],W["hint"])}\n<div style="{G.format(3)}">\n'+'\n'.join(c)+'\n</div>\n</div>')
-    c=[f'<div style="display: flex; flex-direction: column; gap: 16px"><div style="height: 330px; background: #26332b; display: flex; align-items: center; justify-content: center"><img src="{u(i["src"])}" alt="{E_(i["id"]+" "+i["title"])}" style="max-width: 92%; max-height: 300px; object-fit: contain"></div>{_cap(i["id"],i["title"],i["origin"])}</div>' for i in J['items'] if i['t']=='layer' and i['kind']=='element']
+    c=[f'<div style="display: flex; flex-direction: column; gap: 16px"><div style="height: 330px; background: {"#dfe3dc" if i.get("dark") else "#26332b"}; display: flex; align-items: center; justify-content: center"><img src="{u(i["src"])}" alt="{E_(i["id"]+" "+i["title"])}" style="max-width: 92%; max-height: 300px; object-fit: contain"></div>{_cap(i["id"],i["title"],i["origin"])}</div>' for i in J['items'] if i['t']=='layer' and i['kind']=='element']
     a=[f'<div style="display: flex; flex-direction: column; gap: 16px"><div data-picture-slot="contain" style="width: 100%; height: 330px; box-sizing: border-box; border: 4px dashed #ffd21f; background: #1c201e; color: #ffd21f; display: flex; align-items: center; justify-content: center; text-align: center">{E_(W["drop"])}</div>{_cap(q["id"],q["title"],q["why"])}</div>' for q in J['asks']]
     S['Elements']=(W['elements'],1440,f'<div style="width: 1440px; {BASE}">\n{_head(W["elements"])}\n<div style="{G.format(3)}">\n'+'\n'.join(c)+'\n</div>'+(f'\n<h2 style="margin: 0; font-family: Anton, sans-serif; font-weight: 400; font-size: 60px; line-height: 1.15; color: #ffd21f">{E_(W["bring"])}</h2>\n<div style="{G.format(3)}">\n'+'\n'.join(a)+'\n</div>' if a else '')+'\n</div>')
-    def tx(i,on):f,w=WEB[i['font']];return f'<div style="display: flex; flex-direction: column; gap: 14px"><div style="font-family: \'{f}\'; font-weight: {w}; font-size: {min(i["size"],150)}px; line-height: 1.1; color: {i["ink"]}; white-space: pre-line">{E_(i["s"])}</div>{_cap(i["id"],W["now"] if on else W["alt"],f,on)}</div>'
-    S['Texts']=(W['texts'],1100,f'<div style="width: 1100px; {BASE}">\n{_head(W["texts"])}\n'+'\n'.join([tx(i,True) for i in J['items'] if i['t']=='text']+[tx(i,False) for i in J['options']])+'\n</div>')
+    def tx(i,on):f,w=WEB[i['font']];return f'<div style="display: flex; flex-direction: column; gap: 14px"><div style="font-family: \'{f}\'; font-weight: {w}; font-size: {min(i["size"],150)}px; line-height: 1.1; color: {i["ink"]}; white-space: pre-line{"; background: #dfe3dc; padding: 14px 20px; align-self: flex-start" if color(i["ink"]).mean()<.3 else ""}">{E_(i["s"])}</div>{_cap(i["id"],W["now"] if on else W["alt"],f,on)}</div>'
+    S['Texts']=(W['texts'],1100,f'<div style="width: 1100px; {BASE}">\n{_head(W["texts"])}\n'+'\n'.join([tx(i,True) for i in sorted([i for i in J['items'] if i['t']=='text']+[i for i in J['options'] if i.get('on')],key=lambda i:i['id'])]+[tx(i,False) for i in J['options'] if not i.get('on')])+'\n</div>')
     S['Main']=(W['piece'],J['w'],_piece(J,u));return S
 def build(folder,urls=None):
     J=json.load(open(os.path.join(folder,'piece.json'),encoding='utf-8'));u=(lambda f:urls[f]) if urls else(lambda f:'assets/'+f);S=sections(J,u);F=_fonts({i['font'] for i in J['items']+J['options'] if 'font' in i}|{'condensed','sans','sans-bold'})
     if not urls:
         b=''.join(f'<section>{x}</section>' for _,_,x in S.values());p=os.path.join(folder,'board.html');open(p,'w',encoding='utf-8').write(f'<!doctype html><meta charset="utf-8"><title>{E_(J["name"])}</title>{F}<style>body{{margin:0;background:#e9ebe8;display:flex;gap:80px;padding:80px;align-items:flex-start;width:max-content}}</style>{b}');return p
     P=os.path.join(folder,'project');os.makedirs(P,exist_ok=True);C=dict(v=3,createdOnFiles=dict(v=1,at=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')),title=J['name'],launch=dict(view='canvas'),pages=[],boards={},order=[],notes={},designSystems=[]);x=0
-    n=lambda k,c:math.ceil(k/c);H=dict(Photos=460+n(sum(2 if q['before'] else 1 for q in J['photos']),3)*640,Elements=300+n(sum(i['t']=='layer' and i['kind']=='element' for i in J['items']),3)*500+(130+n(len(J['asks']),3)*520 if J['asks'] else 0),Texts=330+sum(min(i['size'],150)*1.1*(i['s'].count('\n')+1)+150 for i in J['items']+J['options'] if 'font' in i),Main=J['h'])
+    n=lambda k,c:math.ceil(k/c);H=dict(Photos=460+n(sum(2 if q['before'] else 1 for q in J['photos']),3)*640,Elements=300+n(sum(i['t']=='layer' and i['kind']=='element' for i in J['items']),3)*500+(130+n(len(J['asks']),3)*520 if J['asks'] else 0),Texts=330+sum(min(i['size'],150)*1.1*(i['s'].count('\n')+1)+162 for i in J['items']+J['options'] if 'font' in i),Main=J['h'])
     for k,(t,w,b) in S.items():
         h=int(H[k]);b=b.replace('box-sizing: border-box; padding: 72px;',f'min-height: {h}px; box-sizing: border-box; padding: 72px;',1);f=k+'.dc.html';C['boards'][f]=dict(x=x,y=0,w=w,h=h,title=t);C['order'].append(f);x+=w+80
         open(os.path.join(P,f),'w',encoding='utf-8').write(f'<!doctype html>\n<html lang="{"pt-BR" if J["lang"]=="pt" else "en"}">\n<head>\n<meta charset="utf-8">\n<title>{E_(t)}</title>\n<script src="./support.js"></script>\n</head>\n<body>\n<x-dc>\n<helmet>\n{F}\n<style>\nbody{{margin:0}}\n</style>\n</helmet>\n{b}\n</x-dc>\n<script type="text/x-dc" data-dc-script data-props=\'{{"$preview":{{"width":{w},"height":{h}}}}}\'>\nclass Component extends DCLogic {{\nrenderVals() {{\nreturn {{}};\n}}\n}}\n</script>\n</body>\n</html>\n')

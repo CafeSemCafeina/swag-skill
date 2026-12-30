@@ -40,14 +40,14 @@ def add(files,type,desc,tags=(),star=False,note='',side=None):
 def pick(a):return [x for x in read() if (not a.type or x['type']==a.type) and (not a.tag or a.tag in x['tags']) and (not a.star or x['star'])]
 README='Your photos live here and never reach the repository (see .gitignore).\nUse scripts/stash.py add to keep them without metadata or repeats.\n'
 def pack(out,public=False):
-    """.skill package. Public ships an empty me/ folder, with nothing from the person."""
+    """.skill package, without the files that only matter on GitHub. Public ships an empty me/ folder, with nothing from the person."""
     base='swag-skill';n=0
     with zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED) as z:
         for r,ds,fs in os.walk(ROOT):
             ds[:]=[d for d in ds if d not in('__pycache__','.git')]
             for f in fs:
                 p=os.path.join(r,f);rel=os.path.relpath(p,ROOT)
-                if rel.split(os.sep)[0]=='me' or f.endswith(('.skill','.zip')) or os.path.abspath(p)==os.path.abspath(out) or (not public and rel.split(os.sep)[0] in('README.md','README.pt-BR.md','examples','.gitignore')):continue
+                if rel.split(os.sep)[0]=='me' or f.endswith(('.skill','.zip')) or os.path.abspath(p)==os.path.abspath(out) or rel.split(os.sep)[0] in('README.md','README.pt-BR.md','examples','docs','.gitignore','.github') or (not public and rel=='LICENSE'):continue
                 z.write(p,f'{base}/{rel}');n+=1
         if public:
             z.writestr(f'{base}/me/profile.md',open(os.path.join(ROOT,'assets','profile-template.md'),encoding='utf-8').read());z.writestr(f'{base}/me/stash/README.md',README);z.writestr(f'{base}/me/ornaments/README.md','White-on-black PNGs. The file name becomes ornament("name").\n');n+=3

@@ -1,6 +1,6 @@
 ---
 name: swag-skill
-description: Makes digital collages and edits together with the person from their own photos, videos, screenshots and memes, one piece at a time, in 31 internet-subculture styles (Y2K, scene, mall goth, webcore, cybersigilism, vaporwave, seapunk, dreamcore, liminal, McBling, kidcore, coquette, breakcore, acid graphics, bootleg game cover, blurry flash swag, CRT, zine, HUD, scrapbook, chrome). Separates photos, elements and texts, builds the piece in editable layers on a board, says what is missing and keeps a personal stash for next time. Use it whenever someone sends photos and asks for an edit, collage, montage, photo dump, carousel, cover, poster, swag or "an edit in this style" (in Portuguese, edição, colagem, montagem), even if they never say collage or the name of the skill.
+description: Makes digital collages and edits together with the person from their own photos, videos, screenshots and memes, one piece at a time, in 32 internet-subculture styles (Y2K, scene, mall goth, webcore, cybersigilism, vaporwave, seapunk, dreamcore, liminal, McBling, kidcore, coquette, breakcore, acid graphics, bootleg game cover, blurry flash swag, CRT, zine, HUD, scrapbook, chrome). Separates photos, elements and texts, builds the piece in editable layers on a board, says what is missing and keeps a personal stash for next time. Use it whenever someone sends photos and asks for an edit, collage, montage, photo dump, carousel, cover, poster, swag or "an edit in this style" (in Portuguese, edição, colagem, montagem), even if they never say collage or the name of the skill.
 ---
 
 # Swag
@@ -11,12 +11,13 @@ Collage made **with** the person, not for them. They bring taste, story and the 
 
 - `scripts/collage.py`: base elements and treatments, styles 1 to 7. Do not rewrite them from scratch.
 - `scripts/swag.py`: the base plus the subculture kit (sigils, smileys, CRTs, fake covers, rhinestones, bows, pool rooms, liquid metal), styles 8 to 30.
+- `scripts/ink.py`: pen and ink drawn in code (nib lines, filigree cross, jewels, sigils, unreadable old writing), style 32.
 - `scripts/board.py`: the piece in layers and the board with photos, elements, texts and full piece.
 - `scripts/stash.py`: keeps, lists and packs the person's material.
-- `references/styles.md`: the 31 styles, what the internet calls them, and what to ask for in each. Read before proposing a direction.
+- `references/styles.md`: the 32 styles, what the internet calls them, and what to ask for in each. Read before proposing a direction.
 - `references/recipes.md`: setup, functions and code for styles 1 to 7. Read before writing the script.
 - `references/recipes-swag.md`: extra functions and code for styles 8 to 21. Read when the direction is one of these.
-- `references/recipes-dream.md`: the same for styles 22 to 31.
+- `references/recipes-dream.md`: the same for styles 22 to 32.
 - `references/board.md`: how to build the layers and the board. Read before composing.
 - `references/sources.md`: where to look for references and for free material, and how to check a license. Read when searching for either.
 - `references/shooting.md`: how to coach better phone photos. Read when good photos are missing.
